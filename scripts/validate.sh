@@ -9,12 +9,15 @@ done
 
 python3 - <<'PY'
 from pathlib import Path
+import ast
 import xml.etree.ElementTree as ET
 try:
     import yaml
 except ImportError:
     yaml = None
 root = Path('.')
+for path in (root/'scripts').glob('*.py'):
+    ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
 for path in root.rglob('*.svg'):
     ET.parse(path)
 for path in root.rglob('*.xml'):

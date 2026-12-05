@@ -6,6 +6,7 @@
 - [x] Paquetes base para una ISO Live.
 - [x] Branding inicial de GRUB BIOS/UEFI, LightDM, XFCE y Calamares.
 - [x] Validación automática de scripts, XML, arte y configuración en CI.
+- [x] Verificación de nombres de paquetes contra índices oficiales Trixie amd64.
 - [ ] Ejecutar la primera compilación en un entorno Debian limpio.
 - [ ] Corregir errores de paquetes, hooks y configuración de GRUB.
 
