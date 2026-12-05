@@ -18,6 +18,10 @@ Debian source package: [calamares-settings-debian en Debian](https://packages.de
 
 Las plantillas base de GRUB en `config/bootloaders/grub-pc/` se adaptan desde `live-build` 2025.08.14 y conservan GPL-3.0-or-later; el tema y los recursos de Mineral son modificaciones de AtDev Dev. Consulta `config/bootloaders/grub-pc/COPYING-ORIGIN.md`.
 
+## Tema base de Plymouth
+
+El tema Mineral usa el plugin `two-step` y los recursos Spinner del paquete Debian `plymouth-themes`, sin copiar esos archivos al repositorio. `mineral.plymouth` y `watermark.png` son originales de Mineral Linux; durante el build el watermark se instala junto a los recursos del paquete para que el plugin lo encuentre. Plymouth mantiene sus licencias respectivas (GPL-2-or-later para sus recursos). La distribución requiere `plymouth-themes`.
+
 ## Recursos de Mineral Linux
 
 Los textos, el tema GTK y las formas/ilustraciones originales de este repositorio se ofrecen bajo GPL-3.0-or-later, salvo que se indique expresamente otra licencia. Los paquetes Debian incluidos no pasan a tener la licencia de Mineral Linux.

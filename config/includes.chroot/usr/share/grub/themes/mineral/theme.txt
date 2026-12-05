@@ -1,0 +1,33 @@
+desktop-image: "background.png"
+title-text: "MINERAL LINUX · NÚCLEO"
+title-color: "#F3F1E8"
+title-font: "DejaVu Sans Regular 16"
+message-font: "DejaVu Sans Regular 12"
+terminal-font: "DejaVu Sans Mono Regular 12"
+
++ boot_menu {
+  left = 18%
+  top = 38%
+  width = 64%
+  height = 48%
+  item_font = "DejaVu Sans Regular 16"
+  item_color = "#D8DDE5"
+  selected_item_color = "#F4C95D"
+  item_height = 34
+  item_spacing = 8
+  item_padding = 7
+  item_icon_space = 10
+  icon_width = 24
+  icon_height = 24
+}
+
++ label {
+  top = 96%-34
+  left = 0
+  width = 100%
+  height = 20
+  text = "AtDev Dev · Debian"
+  align = "center"
+  color = "#D9B24D"
+  font = "DejaVu Sans Regular 12"
+}

@@ -27,6 +27,10 @@ file-roller
 pavucontrol
 vlc
 
+# Animación de arranque con tema Mineral basado en el plugin two-step de Plymouth
+plymouth
+plymouth-themes
+
 # Instalador y sus ajustes/módulos oficiales para Debian
 calamares-settings-debian
 x11-xserver-utils

@@ -24,8 +24,9 @@
 - [ ] Definir política de soporte, actualizaciones y recuperación.
 
 ## Fase 3 — Identidad integrada
-- [x] Tema y splash Mineral para GRUB (pendiente validar en arranque).
-- [ ] Plymouth con variantes de marca y modo accesible.
+- [x] Tema y splash Mineral para GRUB Live e instalación (pendiente validar en arranque).
+- [x] Plymouth inicial con tema Mineral y diálogo de contraseña del plugin two-step (pendiente validar en VM).
+- [ ] Validar en pantalla real el fallback sin KMS y la solicitud de contraseña en discos cifrados.
 - [x] Pantalla LightDM y sesión XFCE personalizadas (pendientes de prueba visual).
 - [ ] Aplicación de bienvenida con documentación y enlaces de soporte.
 - [ ] Paquetes de tema Núcleo, Oro, Cobre y Diamante.

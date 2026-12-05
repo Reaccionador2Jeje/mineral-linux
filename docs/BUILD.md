@@ -35,4 +35,4 @@ También hay un workflow manual **Build Mineral Linux ISO** en GitHub Actions. S
 
 ## Advertencias
 
-El repositorio ya incorpora `calamares-settings-debian`, una secuencia inicial de módulos con branding Mineral, icono de escritorio y plantillas GRUB para BIOS/UEFI. Eso no equivale a un instalador validado: hay que compilar la ISO y completar el flujo en una VM desechable, incluyendo particionado, arranque, primer inicio y red. No instalar sobre discos con datos.
+El repositorio ya incorpora `calamares-settings-debian`, una secuencia inicial de módulos con branding Mineral, icono de escritorio y plantillas GRUB para BIOS/UEFI. También incluye Plymouth `two-step` con recursos propios y un tema GRUB para el sistema instalado. Eso no equivale a un instalador validado: hay que compilar la ISO y completar el flujo en una VM desechable, incluyendo particionado, arranque, primer inicio y red. No instalar sobre discos con datos.

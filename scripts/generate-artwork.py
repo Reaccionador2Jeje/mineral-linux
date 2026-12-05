@@ -13,6 +13,9 @@ OUT_BG = ROOT / "config/includes.chroot/usr/share/backgrounds/mineral"
 OUT_GRUB = ROOT / "config/bootloaders/grub-pc"
 OUT_CALAMARES = ROOT / "config/includes.chroot/etc/calamares/branding/mineral"
 OUT_PIXMAPS = ROOT / "config/includes.chroot/usr/share/pixmaps"
+OUT_PLYMOUTH = ROOT / "config/includes.chroot/usr/share/plymouth/themes/mineral"
+OUT_PLYMOUTH_SPINNER = ROOT / "config/includes.chroot/usr/share/plymouth/themes/spinner"
+OUT_GRUB_INSTALLED = ROOT / "config/includes.chroot/usr/share/grub/themes/mineral"
 SCALE = 2
 
 
@@ -107,18 +110,30 @@ def save_wallpaper(path, size=(1920,1080), grub=False):
     img.resize((w,h),Image.Resampling.LANCZOS).convert("RGB").save(path,optimize=True)
 
 
+def save_plymouth_watermark():
+    """Create a transparent mineral crystal watermark for the two-step plugin."""
+    w, h = 480, 260
+    img = Image.new("RGBA", (w*SCALE, h*SCALE), (0,0,0,0))
+    draw = ImageDraw.Draw(img, "RGBA")
+    crystal(draw, 240, 78, 55, [(255,239,183,255),(205,151,45,255),(117,80,27,255),(241,203,105,255),(220,170,62,255),(129,88,30,255)])
+    draw.text((240*SCALE, 210*SCALE), "MINERAL LINUX", font=font(22, True), fill=(241,211,133,245), anchor="mm")
+    img.resize((w,h), Image.Resampling.LANCZOS).save(OUT_PLYMOUTH_SPINNER/"watermark.png", optimize=True)
+
+
 def main():
-    for directory in (OUT_BRAND, OUT_BG, OUT_GRUB, OUT_CALAMARES, OUT_PIXMAPS):
+    for directory in (OUT_BRAND, OUT_BG, OUT_GRUB, OUT_CALAMARES, OUT_PIXMAPS, OUT_PLYMOUTH, OUT_PLYMOUTH_SPINNER, OUT_GRUB_INSTALLED):
         directory.mkdir(parents=True, exist_ok=True)
     save_icon(); save_banner()
     save_wallpaper(OUT_BG/"mineral-nucleo.png",(1920,1080))
     # Calamares artwork and high-contrast boot splash.
     (OUT_BRAND/"mineral-slide.png").write_bytes((OUT_BG/"mineral-nucleo.png").read_bytes())
     save_wallpaper(OUT_GRUB/"splash.png",(800,600),grub=True)
-    for name in ("mineral-icon.png", "mineral-banner.png", "mineral-slide.png"):
+    (OUT_GRUB_INSTALLED/"background.png").write_bytes((OUT_GRUB/"splash.png").read_bytes())
+    save_plymouth_watermark()
+    for name in ("mineral-icon.png", "mineral-banner.png", "mineral-slide.png"): 
         (OUT_CALAMARES/name).write_bytes((OUT_BRAND/name).read_bytes())
     (OUT_PIXMAPS/"mineral-logo.png").write_bytes((OUT_BRAND/"mineral-icon.png").read_bytes())
-    print("Generated and synchronized Mineral PNG artwork into live system, Calamares, and GRUB.")
+    print("Generated and synchronized Mineral artwork into live system, Calamares, GRUB, and Plymouth.")
 
 if __name__ == "__main__":
     main()

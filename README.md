@@ -4,7 +4,7 @@
 
 Mineral Linux busca combinar una base Debian estable, una instalación fácil y una identidad visual propia en todo el sistema: arranque, instalador, escritorio, inicio de sesión y herramientas.
 
-> Estado: **prototipo en desarrollo**. El repositorio ya trae configuración para una ISO Live Debian 13 (Trixie) + XFCE, tema de GRUB y branding de Calamares. Aún no hay ISO compilada ni instalador validado en VM o hardware.
+> Estado: **prototipo en desarrollo**. El repositorio ya trae configuración para una ISO Live Debian 13 (Trixie) + XFCE, branding de GRUB, Plymouth y Calamares. Aún no hay ISO compilada ni instalador validado en VM o hardware.
 
 ## Visión
 
@@ -46,9 +46,11 @@ La compilación debe ejecutarse en una máquina o VM Debian 13 amd64 con acceso 
 - `auto/`: configuración reproducible de live-build.
 - `config/package-lists/`: selección inicial de paquetes.
 - `config/includes.chroot/`: recursos que se copian a la ISO.
-- `config/bootloaders/`: plantillas GRUB BIOS/UEFI adaptadas y splash de Mineral.
+- `config/bootloaders/`: plantillas GRUB Live para BIOS/UEFI y splash Mineral; `config/includes.chroot/usr/share/grub/themes/mineral/` define GRUB para el sistema instalado.
+- `docs/PLYMOUTH.md`: tema de arranque y plan de prueba.
+- `config/includes.chroot/usr/share/plymouth/themes/mineral/`: tema Mineral para Plymouth basado en `two-step`.
 - `branding/`: identidad vectorial fuente.
-- `docs/`: arquitectura, construcción y hoja de ruta.
+- `docs/`: arquitectura, construcción, tema Plymouth y hoja de ruta.
 - `scripts/`: instalación de dependencias, generación de arte y validación/compilación.
 - `THIRD_PARTY_NOTICES.md`: atribuciones y licencias de configuraciones adaptadas.
 
