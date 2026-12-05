@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bienvenida a Mineral Linux
+Name[es]=Bienvenida a Mineral Linux
+Comment=Conoce tu sistema y el proyecto AtDev Dev
+Comment[es]=Conoce tu sistema y el proyecto AtDev Dev
+Exec=xdg-open /usr/share/mineral/bienvenida.html
+Icon=/usr/share/pixmaps/mineral-logo.png
+Terminal=false
+StartupNotify=true
+Categories=System;Documentation;

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+# Generate the locales advertised to live-config and the desktop defaults.
+if ! command -v locale-gen >/dev/null 2>&1; then
+  echo "locale-gen is unavailable; locales package is required" >&2
+  exit 1
+fi
+for locale in es_CL.UTF-8 en_US.UTF-8; do
+  if ! grep -q "^${locale} UTF-8$" /etc/locale.gen; then
+    printf '%s UTF-8\n' "$locale" >> /etc/locale.gen
+  fi
+done
+locale-gen es_CL.UTF-8 en_US.UTF-8
+update-locale LANG=es_CL.UTF-8

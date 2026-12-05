@@ -24,13 +24,22 @@ Los colores son una propuesta inicial de marca; probar contraste y accesibilidad
 
 Cada familia debería poder cambiarse como un paquete de tema, sin bifurcar toda la configuración del sistema.
 
+## Aplicación de la marca
+
+El tema GTK3 **Mineral Graphite** aplica grafito, cuarzo claro y oro mineral a controles, campos, selección y barras. Se instala como tema GTK y es la selección predeterminada de la sesión XFCE y del LightDM GTK Greeter. GTK2 tiene una hoja básica de colores; algunas aplicaciones antiguas pueden verse distintas. Las decoraciones de ventana, iconos y Plymouth aún requieren integración visual y pruebas propias.
+
+La página de bienvenida y `os-release` identifican la edición como **Núcleo 0.1**, con la advertencia explícita de que es un prototipo y de que Oro, Cobre y Diamante todavía son variantes planificadas.
+
 ## Archivos fuente
 
 Los PNG se generan desde geometría original del proyecto con `scripts/generate-artwork.py` (requiere Pillow solo para regenerar). El script sincroniza las copias usadas por Calamares, LightDM, el escritorio y GRUB; las imágenes generadas están ya versionadas, así que Pillow no es requisito para compilar la ISO.
 
 
 - `branding/mineral-logo.svg`: logo provisional vectorial.
+- `scripts/generate-artwork.py`: genera icono, banner y fondos PNG desde formas originales.
+- `config/includes.chroot/usr/share/themes/Mineral Graphite/`: tema GTK base de Mineral.
 - `config/bootloaders/grub-pc/mineral-grub.svg`: concepto de fondo de GRUB.
-- `config/includes.chroot/usr/share/backgrounds/mineral/mineral-nucleo.svg`: fondo inicial de escritorio.
+- `config/includes.chroot/usr/share/backgrounds/mineral/mineral-nucleo.svg`: fuente vectorial secundaria.
+- `config/includes.chroot/usr/share/backgrounds/mineral/mineral-nucleo.png`: fondo instalado en la sesión y greeter.
 
 Antes de publicar, revisar marca registrada, legibilidad a tamaños pequeños, versiones monocromas y licencias de fuentes y recursos.

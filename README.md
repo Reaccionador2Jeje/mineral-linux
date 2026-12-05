@@ -28,7 +28,7 @@ Las ediciones Oro, Cobre y Diamante son líneas visuales planificadas; primero s
 - **Cobre**: cobre, terracota y carbón.
 - **Diamante**: hielo, azul mineral y grafito.
 
-El logotipo vectorial inicial está en `branding/mineral-logo.svg`. Los colores y criterios visuales se documentan en `docs/IDENTIDAD.md`.
+El logotipo vectorial inicial está en `branding/mineral-logo.svg`. El tema GTK **Mineral Graphite**, los fondos y criterios visuales se documentan en `docs/IDENTIDAD.md`. La sesión incluye bienvenida desde el escritorio; `os-release` identifica el prototipo como Mineral Linux Núcleo.
 
 ## Empezar
 
@@ -50,6 +50,7 @@ La compilación debe ejecutarse en una máquina o VM Debian 13 amd64 con acceso 
 - `branding/`: identidad vectorial fuente.
 - `docs/`: arquitectura, construcción y hoja de ruta.
 - `scripts/`: instalación de dependencias, generación de arte y validación/compilación.
+- `THIRD_PARTY_NOTICES.md`: atribuciones y licencias de configuraciones adaptadas.
 
 ## Principios del proyecto
 

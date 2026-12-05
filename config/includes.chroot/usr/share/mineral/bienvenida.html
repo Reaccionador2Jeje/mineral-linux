@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bienvenido a Mineral Linux</title>
+  <style>
+    :root { color-scheme: dark; --gold:#d9b24d; --ink:#151a21; --panel:#20252d; --text:#f3f1e8; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(circle at 85% 15%,#40351f 0,transparent 34%),linear-gradient(135deg,#151a21,#252a31); font:16px/1.6 system-ui,sans-serif; }
+    main { max-width:880px; margin:auto; padding:56px 24px 40px; }
+    header { display:flex; align-items:center; gap:22px; border-bottom:1px solid #55504a; padding-bottom:26px; }
+    header img { width:92px; height:92px; }
+    h1 { margin:0; font-size:clamp(2rem,5vw,3.4rem); line-height:1.08; }
+    .sub { color:var(--gold); letter-spacing:.13em; font-size:.88rem; }
+    h2 { margin-top:32px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    article { border:1px solid #454b54; background:rgba(32,37,45,.88); border-radius:12px; padding:18px; }
+    a { color:#f5d778; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; }
+    .button { display:inline-block; border:1px solid var(--gold); color:#151a21; background:var(--gold); text-decoration:none; font-weight:700; padding:10px 16px; border-radius:7px; }
+    .button.secondary { color:var(--text); background:transparent; }
+    footer { color:#c5c4be; border-top:1px solid #454b54; margin-top:36px; padding-top:18px; font-size:.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="file:///usr/share/pixmaps/mineral-logo.png" alt="Logo Mineral Linux">
+    <div><div class="sub">ATDEV DEV · DEBIAN 13 TRIXIE</div><h1>Bienvenido a Mineral Linux</h1><p>El comienzo de una distribución construida con identidad propia.</p></div>
+  </header>
+  <section>
+    <h2>Tu Mineral Linux Núcleo</h2>
+    <p>Estás probando la edición inicial, basada en Debian y con XFCE. Esta imagen es un prototipo comunitario: antes de instalar, respalda tus datos y revisa las notas del proyecto.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/Reaccionador2Jeje/mineral-linux">Ver el proyecto</a>
+      <a class="button secondary" href="https://github.com/Reaccionador2Jeje/mineral-linux/issues">Reportar un problema</a>
+    </div>
+  </section>
+  <section class="grid">
+    <article><h2>Antes de instalar</h2><p>Prueba el escritorio, red y sonido en modo Live. Instala solo desde una VM o un disco de prueba mientras el instalador sigue en validación.</p></article>
+    <article><h2>La identidad Mineral</h2><p>Núcleo mezcla grafito, cuarzo y oro mineral. Oro, Cobre y Diamante son variantes visuales futuras; aún no están listas para distribución.</p></article>
+    <article><h2>Ayuda y desarrollo</h2><p>Consulta la hoja de ruta, los pasos de compilación y el registro de pruebas en el repositorio de AtDev Dev.</p></article>
+  </section>
+  <footer>Mineral Linux es un proyecto en desarrollo de AtDev Dev. Debian y los paquetes incluidos conservan sus marcas y licencias respectivas.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Mineral Graphite — first GTK 3 theme pass for Mineral Linux. */
+@define-color theme_bg_color #151a21;
+@define-color theme_fg_color #f3f1e8;
+@define-color theme_base_color #20252d;
+@define-color theme_text_color #f3f1e8;
+@define-color theme_selected_bg_color #d9b24d;
+@define-color theme_selected_fg_color #151a21;
+@define-color borders #454b54;
+@define-color mineral_gold #d9b24d;
+
+window, .background {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+
+label { color: @theme_fg_color; }
+
+button {
+  color: @theme_fg_color;
+  background-color: #292f38;
+  background-image: none;
+  border: 1px solid @borders;
+  border-radius: 5px;
+  box-shadow: none;
+  padding: 5px 9px;
+}
+button:hover { background-color: #343b45; border-color: @mineral_gold; }
+button:checked, button:active { background-color: #4a3c1e; border-color: @mineral_gold; }
+button:disabled { color: #858a91; }
+
+entry, textview, spinbutton, .view {
+  color: @theme_text_color;
+  background-color: @theme_base_color;
+  border-color: @borders;
+  caret-color: @mineral_gold;
+}
+
+headerbar, .titlebar {
+  color: @theme_fg_color;
+  background-color: #20252d;
+  background-image: none;
+  border-bottom: 1px solid @borders;
+  box-shadow: none;
+}
+
+menubar, menu, .popover, .notebook, toolbar {
+  color: @theme_fg_color;
+  background-color: #20252d;
+  background-image: none;
+}
+
+selection, *:selected {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+scale highlight, progressbar progress, trough progress {
+  background-color: @mineral_gold;
+  background-image: none;
+}
+
+scrollbar slider { background-color: #5b626d; border-radius: 8px; }
+scrollbar slider:hover { background-color: @mineral_gold; }
+.tooltip { color: @theme_fg_color; background-color: #292f38; border: 1px solid @mineral_gold; }

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Mineral Graphite
+Comment=Grafito profundo con acentos de oro mineral
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Mineral Graphite
+MetacityTheme=Adwaita
+IconTheme=Adwaita
+CursorTheme=Adwaita

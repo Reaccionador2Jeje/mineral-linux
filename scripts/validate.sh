@@ -3,7 +3,7 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
 
-for script in auto/config scripts/build-iso.sh scripts/install-build-deps.sh scripts/validate.sh; do
+for script in auto/config scripts/build-iso.sh scripts/install-build-deps.sh scripts/validate.sh config/hooks/normal/0100-mineral-locales.hook.chroot; do
   sh -n "$script"
 done
 
@@ -38,9 +38,17 @@ for reference in [
     root/'config/includes.chroot/etc/lightdm/lightdm-gtk-greeter.conf.d/50-mineral.conf',
     root/'config/includes.chroot/etc/calamares/branding/mineral/branding.desc',
     root/'config/includes.chroot/usr/share/applications/calamares-install-debian.desktop',
+    root/'config/includes.chroot/usr/share/applications/mineral-welcome.desktop',
+    root/'config/includes.chroot/usr/share/mineral/bienvenida.html',
+    root/'config/includes.chroot/etc/os-release',
+    root/'config/includes.chroot/usr/share/themes/Mineral Graphite/gtk-3.0/gtk.css',
     root/'config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml',
+    root/'config/hooks/normal/0100-mineral-locales.hook.chroot',
 ]:
     if not reference.is_file():
         raise SystemExit(f'Missing integration file: {reference}')
-print('XML, shell syntax, artwork, and installer/desktop configuration checks passed.')
+theme_css = (root/'config/includes.chroot/usr/share/themes/Mineral Graphite/gtk-3.0/gtk.css').read_text()
+if '@define-color theme_bg_color #151a21;' not in theme_css or 'Mineral Graphite' not in (root/'config/includes.chroot/etc/lightdm/lightdm-gtk-greeter.conf.d/50-mineral.conf').read_text():
+    raise SystemExit('Mineral GTK theme is not wired into the greeter')
+print('XML, shell syntax, artwork, theme and installer/desktop configuration checks passed.')
 PY

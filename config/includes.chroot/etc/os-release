@@ -1,0 +1,13 @@
+NAME="Mineral Linux"
+PRETTY_NAME="Mineral Linux Núcleo 0.1 (Debian 13 Trixie)"
+ID=mineral
+ID_LIKE=debian
+VERSION="Núcleo 0.1"
+VERSION_ID="0.1"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+HOME_URL="https://github.com/Reaccionador2Jeje/mineral-linux"
+SUPPORT_URL="https://github.com/Reaccionador2Jeje/mineral-linux/issues"
+BUG_REPORT_URL="https://github.com/Reaccionador2Jeje/mineral-linux/issues"
+LOGO="/usr/share/pixmaps/mineral-logo.png"
+ANSI_COLOR="0;33"

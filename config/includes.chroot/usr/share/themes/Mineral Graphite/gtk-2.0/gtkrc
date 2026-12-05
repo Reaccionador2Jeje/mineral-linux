@@ -1,0 +1,18 @@
+# Mineral Graphite GTK 2 fallback colors.
+# Many GTK 2 widgets use their engine defaults; prefer GTK 3 applications.
+style "mineral-default" {
+  bg[NORMAL] = "#151a21"
+  bg[ACTIVE] = "#20252d"
+  bg[PRELIGHT] = "#292f38"
+  bg[SELECTED] = "#d9b24d"
+  fg[NORMAL] = "#f3f1e8"
+  fg[ACTIVE] = "#f3f1e8"
+  fg[PRELIGHT] = "#ffffff"
+  fg[SELECTED] = "#151a21"
+  base[NORMAL] = "#20252d"
+  base[ACTIVE] = "#292f38"
+  base[SELECTED] = "#d9b24d"
+  text[NORMAL] = "#f3f1e8"
+  text[SELECTED] = "#151a21"
+}
+class "*" style "mineral-default"

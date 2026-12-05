@@ -12,8 +12,9 @@
 ## Fase 1 — ISO Live reproducible
 - [ ] Construcción automatizada y artefacto de prueba en CI.
 - [ ] Arranque comprobado en UEFI y BIOS en VM.
-- [ ] Bienvenida y ajustes iniciales de Mineral.
-- [x] Fondo Mineral, tema oscuro y ajustes iniciales de sesión XFCE (pendientes de prueba visual).
+- [x] Página de bienvenida y ajustes iniciales de Mineral (pendientes de validar dentro de la ISO).
+- [x] Tema GTK Mineral Graphite, fondo, bienvenida y ajustes iniciales de sesión XFCE (pendientes de prueba visual).
+- [x] Identificación del sistema como Mineral Linux Núcleo 0.1 en `/etc/os-release`.
 - [ ] Pruebas documentadas y suma SHA256 de cada ISO.
 
 ## Fase 2 — Instalación
