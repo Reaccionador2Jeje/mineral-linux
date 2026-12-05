@@ -1,0 +1,34 @@
+# Base del sistema y entorno live
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+locales
+keyboard-configuration
+console-setup
+
+# Escritorio XFCE
+xfce4
+xfce4-goodies
+lightdm
+lightdm-gtk-greeter
+network-manager
+network-manager-gnome
+
+# Aplicaciones esenciales
+firefox-esr
+libreoffice-writer
+libreoffice-calc
+mousepad
+thunar-archive-plugin
+file-roller
+pavucontrol
+vlc
+
+# Herramientas del sistema
+calamares
+
+# Firmware no libre disponible en Debian, cuando el hardware lo requiera
+firmware-linux
+firmware-linux-nonfree

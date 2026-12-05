@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+lb config noauto \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free-firmware" \
+  --binary-images iso-hybrid \
+  --debian-installer none \
+  --bootappend-live "boot=live components username=mineral hostname=mineral-linux locales=es_CL.UTF-8 keyboard-layouts=latam" \
+  --iso-application "Mineral Linux" \
+  --iso-publisher "AtDev Dev" \
+  --iso-volume "MINERAL_LINUX" \
+  --firmware-chroot true \
+  --firmware-binary true \
+  --memtest none \
+  "${@}"

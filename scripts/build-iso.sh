@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$ROOT"
+
+if ! command -v lb >/dev/null 2>&1; then
+  echo "Falta live-build. Ejecuta: sudo ./scripts/install-build-deps.sh" >&2
+  exit 1
+fi
+if [ "$(dpkg --print-architecture 2>/dev/null || true)" != "amd64" ]; then
+  echo "La configuración inicial está dirigida a amd64." >&2
+  exit 1
+fi
+
+if [ ! -f config/binary ]; then
+  ./auto/config
+fi
+sudo lb clean --purge
+sudo lb build
+printf '\nCompilación terminada. Revisa el archivo ISO generado y valida su checksum.\n'

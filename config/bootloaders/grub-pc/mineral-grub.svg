@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10151d"/><stop offset="1" stop-color="#252a31"/></linearGradient><linearGradient id="cr" x2="1" y2="1"><stop stop-color="#ffe79a"/><stop offset=".48" stop-color="#c9982e"/><stop offset="1" stop-color="#fff0bd"/></linearGradient></defs>
+ <rect width="1920" height="1080" fill="url(#bg)"/>
+ <g fill="none" stroke="#e0b94f" stroke-opacity=".15" stroke-width="3"><path d="M1100 0 1620 260 1810 710 1480 1080"/><path d="m1250 0 520 260 150 450-330 370"/><path d="m1450 60 220 200 80 450-180 260"/></g>
+ <path d="m1500 330 190 110-35 225-195 110-195-110-35-225z" fill="url(#cr)" opacity=".88"/><path d="m1500 330-35 225 230-115m-230 115-230-115m230 115-35 225" fill="none" stroke="#fff4cf" stroke-opacity=".65" stroke-width="5"/>
+ <text x="150" y="475" fill="#f3f1e8" font-family="DejaVu Sans, sans-serif" font-size="84" font-weight="600">MINERAL LINUX</text>
+ <text x="158" y="550" fill="#d8bd78" font-family="DejaVu Sans, sans-serif" font-size="30" letter-spacing="8">ATDEV DEV · DEBIAN</text>
+</svg>
