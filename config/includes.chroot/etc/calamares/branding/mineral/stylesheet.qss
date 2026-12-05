@@ -1,0 +1,16 @@
+/* Mineral Linux: graphite surfaces with mineral-gold focus. */
+QWidget {
+    selection-background-color: #D9B24D;
+    selection-color: #151A21;
+}
+QPushButton {
+    border: 1px solid #806A37;
+    border-radius: 5px;
+    padding: 6px 12px;
+}
+QPushButton:default, QPushButton:hover {
+    border-color: #D9B24D;
+}
+QProgressBar::chunk {
+    background-color: #D9B24D;
+}

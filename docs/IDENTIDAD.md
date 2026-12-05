@@ -26,6 +26,9 @@ Cada familia debería poder cambiarse como un paquete de tema, sin bifurcar toda
 
 ## Archivos fuente
 
+Los PNG se generan desde geometría original del proyecto con `scripts/generate-artwork.py` (requiere Pillow solo para regenerar). El script sincroniza las copias usadas por Calamares, LightDM, el escritorio y GRUB; las imágenes generadas están ya versionadas, así que Pillow no es requisito para compilar la ISO.
+
+
 - `branding/mineral-logo.svg`: logo provisional vectorial.
 - `config/bootloaders/grub-pc/mineral-grub.svg`: concepto de fondo de GRUB.
 - `config/includes.chroot/usr/share/backgrounds/mineral/mineral-nucleo.svg`: fondo inicial de escritorio.

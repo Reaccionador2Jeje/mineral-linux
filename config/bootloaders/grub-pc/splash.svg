@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111821"/><stop offset="1" stop-color="#302b24"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff1b8"/><stop offset=".48" stop-color="#d4a63d"/><stop offset="1" stop-color="#70501e"/></linearGradient></defs>
+ <rect width="1280" height="960" fill="url(#bg)"/>
+ <g fill="none" stroke="#d9b24d" stroke-opacity=".16" stroke-width="3"><path d="M660 0 1170 180 1270 560 1010 960"/><path d="M820 0 1230 190 1290 590 1100 960"/><path d="M980 80 1190 230 1220 530 1120 790"/></g>
+ <path d="m905 270 190 110-32 225-158 95-158-95-32-225z" fill="url(#gold)"/><path d="m905 270-10 335 168-225M895 605 747 380m148 225-10 95" fill="none" stroke="#fff1c8" stroke-opacity=".7" stroke-width="6"/>
+ <text x="105" y="580" fill="#F3F1E8" font-family="DejaVu Sans, sans-serif" font-size="58" font-weight="600" letter-spacing="4">MINERAL LINUX</text>
+ <text x="110" y="635" fill="#D9B24D" font-family="DejaVu Sans, sans-serif" font-size="24" letter-spacing="8">NÚCLEO · ATDEV DEV</text>
+</svg>

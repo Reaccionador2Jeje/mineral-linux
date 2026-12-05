@@ -4,7 +4,7 @@
 
 - Debian 13 «Trixie» amd64 en una VM o equipo dedicado.
 - Conexión a Internet y alrededor de 20 GB libres para paquetes, caché y artefactos.
-- Permisos de administrador para instalar dependencias.
+- Permisos de administrador para instalar dependencias; la compilación puede iniciarse como usuario normal.
 
 ## Preparación
 
@@ -16,6 +16,9 @@ sudo ./scripts/install-build-deps.sh
 
 ```bash
 ./scripts/build-iso.sh
+
+# Ejecuta solo las validaciones locales sin compilar la ISO:
+./scripts/validate.sh
 ```
 
 El resultado de live-build debe aparecer en el directorio del proyecto con extensión `.iso`. La primera compilación puede tardar bastante y descargar varios GB.
@@ -30,4 +33,4 @@ El resultado de live-build debe aparecer en el directorio del proyecto con exten
 
 ## Advertencias
 
-Esta configuración inicial aún no incluye un perfil completo de Calamares ni una suite de pruebas. Aunque `calamares` aparece en la selección de paquetes, el instalador no se debe considerar funcional hasta que se añadan sus módulos/configuración y se valide el flujo completo en una VM. La configuración de GRUB también requiere validación en la ISO resultante.
+El repositorio ya incorpora `calamares-settings-debian`, una secuencia inicial de módulos con branding Mineral, icono de escritorio y plantillas GRUB para BIOS/UEFI. Eso no equivale a un instalador validado: hay que compilar la ISO y completar el flujo en una VM desechable, incluyendo particionado, arranque, primer inicio y red. No instalar sobre discos con datos.

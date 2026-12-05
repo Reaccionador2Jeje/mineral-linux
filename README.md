@@ -4,7 +4,7 @@
 
 Mineral Linux busca combinar una base Debian estable, una instalación fácil y una identidad visual propia en todo el sistema: arranque, instalador, escritorio, inicio de sesión y herramientas.
 
-> Estado: **prototipo inicial en desarrollo**. Esta estructura prepara una ISO Live con Debian 13 (Trixie) y XFCE. Todavía no es una ISO publicada ni un instalador validado en hardware.
+> Estado: **prototipo en desarrollo**. El repositorio ya trae configuración para una ISO Live Debian 13 (Trixie) + XFCE, tema de GRUB y branding de Calamares. Aún no hay ISO compilada ni instalador validado en VM o hardware.
 
 ## Visión
 
@@ -16,7 +16,7 @@ Una distribución completa y mantenible, no solo un tema. Debe ser sencilla para
 - Base: Debian 13 «Trixie».
 - Escritorio inicial: XFCE, por su estabilidad y bajo consumo.
 - Medio: ISO Live para probar antes de instalar.
-- Instalador previsto: Calamares, con flujo guiado y lenguaje claro.
+- Instalador previsto: Calamares; ya se integraron los ajustes/módulos de Debian y una primera identidad Mineral, pendientes de prueba end-to-end.
 - Arquitectura inicial: amd64.
 
 Las ediciones Oro, Cobre y Diamante son líneas visuales planificadas; primero se consolidará una edición base instalable.
@@ -36,7 +36,7 @@ Consulta [`docs/BUILD.md`](docs/BUILD.md) para preparar un entorno Debian limpio
 
 ```bash
 sudo ./scripts/install-build-deps.sh
-sudo ./scripts/build-iso.sh
+./scripts/build-iso.sh
 ```
 
 La compilación debe ejecutarse en una máquina o VM Debian 13 amd64 con acceso a Internet. No ejecutar `live-build` en el equipo principal sin revisar primero el entorno y el espacio disponible.
@@ -46,10 +46,10 @@ La compilación debe ejecutarse en una máquina o VM Debian 13 amd64 con acceso 
 - `auto/`: configuración reproducible de live-build.
 - `config/package-lists/`: selección inicial de paquetes.
 - `config/includes.chroot/`: recursos que se copian a la ISO.
-- `config/bootloaders/`: tema inicial de GRUB.
+- `config/bootloaders/`: plantillas GRUB BIOS/UEFI adaptadas y splash de Mineral.
 - `branding/`: identidad vectorial fuente.
 - `docs/`: arquitectura, construcción y hoja de ruta.
-- `scripts/`: instalación de dependencias y compilación.
+- `scripts/`: instalación de dependencias, generación de arte y validación/compilación.
 
 ## Principios del proyecto
 

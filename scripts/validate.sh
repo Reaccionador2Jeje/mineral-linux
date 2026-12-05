@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$ROOT"
+
+for script in auto/config scripts/build-iso.sh scripts/install-build-deps.sh scripts/validate.sh; do
+  sh -n "$script"
+done
+
+python3 - <<'PY'
+from pathlib import Path
+import xml.etree.ElementTree as ET
+try:
+    import yaml
+except ImportError:
+    yaml = None
+root = Path('.')
+for path in root.rglob('*.svg'):
+    ET.parse(path)
+for path in root.rglob('*.xml'):
+    ET.parse(path)
+if yaml:
+    for path in [root/'config/includes.chroot/etc/calamares/settings.conf', root/'config/includes.chroot/etc/calamares/branding/mineral/branding.desc']:
+        data = yaml.safe_load(path.read_text())
+        if not isinstance(data, dict):
+            raise SystemExit(f'YAML must contain a mapping: {path}')
+settings = (root/'config/includes.chroot/etc/calamares/settings.conf').read_text()
+branding = (root/'config/includes.chroot/etc/calamares/branding/mineral/branding.desc').read_text()
+if 'branding: mineral' not in settings or 'productName: "Mineral Linux"' not in branding:
+    raise SystemExit('Calamares brand configuration is incomplete')
+for path in [root/'branding/mineral-icon.png', root/'branding/mineral-banner.png', root/'branding/mineral-slide.png', root/'config/bootloaders/grub-pc/splash.png', root/'config/includes.chroot/usr/share/backgrounds/mineral/mineral-nucleo.png', root/'config/includes.chroot/usr/share/pixmaps/mineral-logo.png']:
+    if not path.is_file() or path.stat().st_size == 0:
+        raise SystemExit(f'Missing/empty artwork: {path}')
+package_list = (root/'config/package-lists/mineral.list.chroot').read_text()
+if 'calamares-settings-debian' not in package_list:
+    raise SystemExit('Debian Calamares settings package is missing')
+for reference in [
+    root/'config/includes.chroot/etc/lightdm/lightdm-gtk-greeter.conf.d/50-mineral.conf',
+    root/'config/includes.chroot/etc/calamares/branding/mineral/branding.desc',
+    root/'config/includes.chroot/usr/share/applications/calamares-install-debian.desktop',
+    root/'config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml',
+]:
+    if not reference.is_file():
+        raise SystemExit(f'Missing integration file: {reference}')
+print('XML, shell syntax, artwork, and installer/desktop configuration checks passed.')
+PY

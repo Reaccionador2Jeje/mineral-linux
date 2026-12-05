@@ -1,0 +1,43 @@
+# Mineral Linux Calamares visual identity.
+componentName: mineral
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 940px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+  productName: "Mineral Linux"
+  shortProductName: "Mineral"
+  version: "Prototipo de desarrollo"
+  shortVersion: "Dev"
+  versionedName: "Mineral Linux · Núcleo"
+  shortVersionedName: "Mineral Núcleo"
+  bootloaderEntryName: "Mineral Linux"
+  productUrl: "https://github.com/Reaccionador2Jeje/mineral-linux"
+  supportUrl: "https://github.com/Reaccionador2Jeje/mineral-linux/issues"
+  knownIssuesUrl: "https://github.com/Reaccionador2Jeje/mineral-linux/issues"
+  releaseNotesUrl: "https://github.com/Reaccionador2Jeje/mineral-linux"
+  donateUrl: ""
+
+images:
+  productBanner: "mineral-banner.png"
+  productIcon: "mineral-icon.png"
+  productLogo: "mineral-icon.png"
+  productWelcome: "mineral-slide.png"
+  productWallpaper: "mineral-slide.png"
+
+style:
+  SidebarBackground: "#151A21"
+  SidebarText: "#F3F1E8"
+  SidebarTextCurrent: "#151A21"
+  SidebarBackgroundCurrent: "#D9B24D"
+
+slideshow: [ "mineral-slide.png" ]
+slideshowAPI: 2
+uploadServer:
+  type: "none"
+  url: ""
+  sizeLimit: 0

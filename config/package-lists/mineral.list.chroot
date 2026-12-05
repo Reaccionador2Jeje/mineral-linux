@@ -26,8 +26,13 @@ file-roller
 pavucontrol
 vlc
 
-# Herramientas del sistema
-calamares
+# Instalador y sus ajustes/módulos oficiales para Debian
+calamares-settings-debian
+x11-xserver-utils
+
+# Tipografía e iconos del escritorio
+fonts-noto-core
+adwaita-icon-theme
 
 # Firmware no libre disponible en Debian, cuando el hardware lo requiera
 firmware-linux

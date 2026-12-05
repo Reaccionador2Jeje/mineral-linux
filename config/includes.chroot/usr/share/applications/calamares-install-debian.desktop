@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Instalar Mineral Linux
+Name[es]=Instalar Mineral Linux
+GenericName=Instalador de Mineral Linux
+Exec=calamares-install-debian
+Comment=Instalador gráfico de Mineral Linux
+Keywords=calamares;system;install;mineral;installer
+Icon=/usr/share/pixmaps/mineral-logo.png
+Terminal=false
+Categories=System;Installer;
+StartupWMClass=calamares
+StartupNotify=true

@@ -16,6 +16,15 @@ fi
 if [ ! -f config/binary ]; then
   ./auto/config
 fi
-sudo lb clean --purge
-sudo lb build
+
+./scripts/validate.sh
+run_lb() {
+  if [ "$(id -u)" -eq 0 ]; then
+    lb "$@"
+  else
+    sudo lb "$@"
+  fi
+}
+run_lb clean --purge
+run_lb build
 printf '\nCompilación terminada. Revisa el archivo ISO generado y valida su checksum.\n'

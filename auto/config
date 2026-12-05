@@ -6,6 +6,7 @@ lb config noauto \
   --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --binary-images iso-hybrid \
+  --bootloaders grub-pc,grub-efi \
   --debian-installer none \
   --bootappend-live "boot=live components username=mineral hostname=mineral-linux locales=es_CL.UTF-8 keyboard-layouts=latam" \
   --iso-application "Mineral Linux" \
