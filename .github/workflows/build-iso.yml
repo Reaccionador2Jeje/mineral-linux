@@ -1,0 +1,44 @@
+name: Build Mineral Linux ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_prototype:
+        description: "Confirmo que esto genera una ISO experimental, aún no validada para instalar en hardware"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ inputs.confirm_prototype }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install live-build dependencies
+        run: |
+          sudo ./scripts/install-build-deps.sh
+          sudo apt-get install -y python3-yaml
+      - name: Validate project configuration
+        run: ./scripts/validate.sh
+      - name: Build experimental ISO
+        run: ./scripts/build-iso.sh
+      - name: Create SHA256 checksum
+        run: |
+          iso=$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)
+          test -n "$iso"
+          sha256sum "$iso" | tee mineral-linux.sha256
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mineral-linux-experimental-iso
+          path: |
+            *.iso
+            mineral-linux.sha256
+          if-no-files-found: error
+          retention-days: 14

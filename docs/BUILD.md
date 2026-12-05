@@ -23,6 +23,8 @@ sudo ./scripts/install-build-deps.sh
 
 El resultado de live-build debe aparecer en el directorio del proyecto con extensión `.iso`. La primera compilación puede tardar bastante y descargar varios GB.
 
+También hay un workflow manual **Build Mineral Linux ISO** en GitHub Actions. Solo corre al iniciarlo desde la pestaña Actions y confirmar explícitamente que genera una ISO experimental; sube un artefacto temporal con ISO y SHA256. No publica una release ni prueba el arranque automáticamente.
+
 ## Pruebas mínimas antes de instalar en hardware
 
 1. Validar el arranque UEFI y BIOS en QEMU/VirtualBox.
