@@ -1,0 +1,82 @@
+name: Diagnose Mineral ISO boot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Download existing ISO artifact (no rebuild)
+        uses: actions/download-artifact@v4
+        with:
+          name: mineral-linux-experimental-iso
+          run-id: 47678966280
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: /tmp/mineral-iso
+      - name: Verify the downloaded ISO
+        run: |
+          set -eu
+          cd /tmp/mineral-iso
+          sha256sum --check mineral-linux.sha256
+          find . -maxdepth 1 -type f -name '*.iso' -print
+      - name: Install QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils
+      - name: Boot the existing ISO in a BIOS virtual machine
+        run: |
+          set -eu
+          iso=$(find /tmp/mineral-iso -maxdepth 1 -type f -name '*.iso' -print -quit)
+          test -n "$iso"
+          qemu-system-x86_64 \
+            -machine accel=tcg \
+            -m 2048 \
+            -smp 2 \
+            -cdrom "$iso" \
+            -boot d \
+            -display none \
+            -monitor unix:/tmp/mineral-qemu-monitor,server,nowait \
+            -serial file:/tmp/mineral-qemu-serial.log \
+            -no-reboot \
+            -no-shutdown \
+            -daemonize
+          python3 - <<'PY'
+          import os, socket, time
+          path = "/tmp/mineral-qemu-monitor"
+          deadline = time.time() + 30
+          while not os.path.exists(path) and time.time() < deadline:
+              time.sleep(0.25)
+          if not os.path.exists(path):
+              raise SystemExit("QEMU monitor did not start")
+          monitor = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+          monitor.settimeout(10)
+          monitor.connect(path)
+          time.sleep(1)
+          monitor.recv(4096)
+          monitor.sendall(b"sendkey ret\n")
+          time.sleep(75)
+          monitor.sendall(b"screendump /tmp/mineral-boot.png\n")
+          time.sleep(3)
+          monitor.sendall(b"quit\n")
+          monitor.close()
+          PY
+          test -s /tmp/mineral-boot.png
+          file /tmp/mineral-boot.png
+          if test -s /tmp/mineral-qemu-serial.log; then tail -100 /tmp/mineral-qemu-serial.log; fi
+      - name: Save boot screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mineral-iso-qemu-boot-diagnostic
+          path: |
+            /tmp/mineral-boot.png
+            /tmp/mineral-qemu-serial.log
+          if-no-files-found: warn
+          retention-days: 3
