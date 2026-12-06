@@ -16,14 +16,21 @@ jobs:
   build:
     if: ${{ inputs.confirm_prototype }}
     runs-on: ubuntu-24.04
+    container:
+      image: debian:trixie
+      options: --privileged
     timeout-minutes: 180
     steps:
+      - name: Install checkout and artifact tools
+        run: |
+          apt-get update
+          apt-get install -y ca-certificates git zstd
       - name: Check out source
         uses: actions/checkout@v4
       - name: Install live-build dependencies
         run: |
-          sudo ./scripts/install-build-deps.sh
-          sudo apt-get install -y python3-yaml
+          ./scripts/install-build-deps.sh
+          apt-get install -y python3-yaml
       - name: Validate project configuration
         run: ./scripts/validate.sh
       - name: Verify package names in Debian Trixie

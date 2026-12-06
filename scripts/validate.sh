@@ -101,8 +101,14 @@ for destination in [
 if 'plymouth-themes' not in package_list or 'plymouth' not in package_list:
     raise SystemExit('Plymouth packages are missing')
 boot_config = (root/'auto/config').read_text()
-if 'splash' not in boot_config or 'grub-efi' not in boot_config:
+if 'splash' not in boot_config or '--bootloaders grub-pc,grub-efi' not in boot_config:
     raise SystemExit('Live boot configuration must enable splash and UEFI GRUB')
+workflow = (root/'.github/workflows/build-iso.yml').read_text()
+if 'image: debian:trixie' not in workflow or 'options: --privileged' not in workflow:
+    raise SystemExit('ISO workflow must use privileged Debian Trixie for live-build')
+for script in ['scripts/install-build-deps.sh', 'scripts/build-iso.sh']:
+    if "VERSION_CODENAME=trixie" not in (root/script).read_text():
+        raise SystemExit(f'{script} must reject unsupported build environments')
 grub_defaults = (root/'config/includes.chroot/etc/default/grub.d/50-mineral.cfg').read_text()
 if 'GRUB_THEME="/usr/share/grub/themes/mineral/theme.txt"' not in grub_defaults or 'quiet splash' not in grub_defaults:
     raise SystemExit('Installed-system GRUB branding is incomplete')

@@ -24,7 +24,7 @@ python3 scripts/validate-packages.py
 
 El resultado de live-build debe aparecer en el directorio del proyecto con extensión `.iso`. La primera compilación puede tardar bastante y descargar varios GB. `validate-packages.py` descarga y cachea índices oficiales HTTPS de Debian Trixie amd64 para detectar paquetes mal escritos o ausentes; comprueba nombres, no resuelve dependencias ni sustituye el build real.
 
-También hay un workflow manual **Build Mineral Linux ISO** en GitHub Actions. Solo corre al iniciarlo desde la pestaña Actions y confirmar explícitamente que genera una ISO experimental; sube un artefacto temporal con ISO y SHA256. No publica una release ni prueba el arranque automáticamente.
+También hay un workflow manual **Build Mineral Linux ISO** en GitHub Actions. Compila dentro de un contenedor Debian 13 «Trixie» con permisos para las operaciones de montaje de `live-build`, usando la misma versión que el proyecto requiere. Solo corre al iniciarlo desde la pestaña Actions y confirmar explícitamente que genera una ISO experimental; sube un artefacto temporal con ISO y SHA256. No publica una release ni prueba el arranque automáticamente.
 
 ## Pruebas mínimas antes de instalar en hardware
 

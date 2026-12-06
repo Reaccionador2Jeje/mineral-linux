@@ -4,6 +4,10 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
 
+if ! grep -qx 'ID=debian' /etc/os-release || ! grep -qx 'VERSION_CODENAME=trixie' /etc/os-release; then
+  echo "La compilación requiere Debian 13 (Trixie); usa una VM o contenedor Debian Trixie." >&2
+  exit 1
+fi
 if ! command -v lb >/dev/null 2>&1; then
   echo "Falta live-build. Ejecuta: sudo ./scripts/install-build-deps.sh" >&2
   exit 1
