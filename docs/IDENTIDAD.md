@@ -26,9 +26,9 @@ Cada familia debería poder cambiarse como un paquete de tema, sin bifurcar toda
 
 ## Aplicación de la marca
 
-El tema GTK3 **Mineral Graphite** aplica grafito, cuarzo claro y oro mineral a controles, campos, selección y barras. Se instala como tema GTK y es la selección predeterminada de la sesión XFCE y del LightDM GTK Greeter. GTK2 tiene una hoja básica de colores; algunas aplicaciones antiguas pueden verse distintas. Las decoraciones de ventana, iconos y Plymouth aún requieren integración visual y pruebas propias.
+El tema **Mineral Graphite** aplica la paleta a GTK 2, GTK 3 y GTK 4 y es la selección predeterminada de XFCE y LightDM. La sesión usa el tema de bordes `Default` de Xfwm4, que toma sus colores de GTK. El tema de iconos incluye iconos propios para la bienvenida y el instalador, y hereda Adwaita para el resto. Calamares usa su propia hoja Qt con la paleta Mineral. Las aplicaciones GTK heredan el tema; aplicaciones Qt y otras tecnologías pueden conservar estilos propios.
 
-La página de bienvenida y `os-release` identifican la edición como **Núcleo 0.1**, con la advertencia explícita de que es un prototipo y de que Oro, Cobre y Diamante todavía son variantes planificadas.
+GRUB, Plymouth, LightDM, Calamares, el escritorio, las aplicaciones Mineral y `os-release` tienen recursos o ajustes de identidad propios. La página de bienvenida y `os-release` identifican la edición como **Núcleo 0.1**, con la advertencia explícita de que es un prototipo y de que Oro, Cobre y Diamante todavía son variantes planificadas. La apariencia real, los contrastes y la cobertura de aplicaciones aún deben probarse en una ISO arrancada.
 
 ## Archivos fuente
 

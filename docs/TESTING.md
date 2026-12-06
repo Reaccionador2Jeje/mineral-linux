@@ -12,6 +12,12 @@
 - Compilación live-build: **no ejecutada** en este entorno (no dispone de `live-build` ni es un host Debian 13 amd64 verificado).
 - Arranque BIOS/UEFI, Calamares, sesión XFCE y LightDM: **pendientes de probar** en VM.
 
+## Pruebas pendientes del gestor de paquetes
+
+- [ ] Desde el menú de aplicaciones, abrir **Gestor de paquetes de Mineral Linux** y confirmar que aparece la solicitud gráfica de autenticación.
+- [ ] En una VM desechable, actualizar la lista de paquetes, revisar la propuesta de cambios e instalar/quitar un paquete pequeño de prueba.
+- [ ] Confirmar que no se ejecutan cambios antes de aceptarlos y que las operaciones de una sesión Live desaparecen al reiniciar.
+
 ## Resultados de ISO/VM
 
 | Fecha | Artefacto/commit | Entorno | Resultado | Evidencia |

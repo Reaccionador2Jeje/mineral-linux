@@ -15,6 +15,9 @@
 - [ ] Arranque comprobado en UEFI y BIOS en VM.
 - [x] Página de bienvenida y ajustes iniciales de Mineral (pendientes de validar dentro de la ISO).
 - [x] Tema GTK Mineral Graphite, fondo, bienvenida y ajustes iniciales de sesión XFCE (pendientes de prueba visual).
+- [x] Integración base del tema de iconos Mineral, bordes de ventana XFCE y paleta Qt de Calamares (pendiente de prueba visual).
+- [x] Paleta GTK 4 y menú de arranque/instalación en español con nombre Mineral (pendiente de validación en ISO).
+- [x] Gestor gráfico de paquetes Synaptic integrado con autenticación PolicyKit (pendiente de validación en sesión).
 - [x] Identificación del sistema como Mineral Linux Núcleo 0.1 en `/etc/os-release`.
 - [ ] Pruebas documentadas y suma SHA256 de cada ISO.
 
@@ -29,7 +32,7 @@
 - [x] Plymouth inicial con tema Mineral y diálogo de contraseña del plugin two-step (pendiente validar en VM).
 - [ ] Validar en pantalla real el fallback sin KMS y la solicitud de contraseña en discos cifrados.
 - [x] Pantalla LightDM y sesión XFCE personalizadas (pendientes de prueba visual).
-- [ ] Aplicación de bienvenida con documentación y enlaces de soporte.
+- [x] Aplicación de bienvenida con documentación y enlaces de soporte.
 - [ ] Paquetes de tema Núcleo, Oro, Cobre y Diamante.
 
 ## Fase 4 — Lanzamiento

@@ -21,6 +21,8 @@ Una distribución completa y mantenible, no solo un tema. Debe ser sencilla para
 
 Las ediciones Oro, Cobre y Diamante son líneas visuales planificadas; primero se consolidará una edición base instalable.
 
+El entorno incluye Synaptic para instalar, actualizar o quitar paquetes desde el escritorio, con autenticación gráfica mediante PolicyKit.
+
 ## Identidad visual
 
 - **Núcleo**: carbón, grafito y cristal; base común de la marca.

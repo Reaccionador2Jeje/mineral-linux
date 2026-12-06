@@ -17,6 +17,10 @@ network-manager
 network-manager-gnome
 xdg-utils
 
+# Administracion grafica de software y autorizacion de escritorio
+synaptic
+lxpolkit
+
 # Aplicaciones esenciales
 firefox-esr
 libreoffice-writer

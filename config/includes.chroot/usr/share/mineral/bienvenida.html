@@ -20,6 +20,7 @@
     .actions { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; }
     .button { display:inline-block; border:1px solid var(--gold); color:#151a21; background:var(--gold); text-decoration:none; font-weight:700; padding:10px 16px; border-radius:7px; }
     .button.secondary { color:var(--text); background:transparent; }
+    a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
     footer { color:#c5c4be; border-top:1px solid #454b54; margin-top:36px; padding-top:18px; font-size:.9rem; }
   </style>
 </head>
@@ -33,14 +34,26 @@
     <h2>Tu Mineral Linux Núcleo</h2>
     <p>Estás probando la edición inicial, basada en Debian y con XFCE. Esta imagen es un prototipo comunitario: antes de instalar, respalda tus datos y revisa las notas del proyecto.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/Reaccionador2Jeje/mineral-linux">Ver el proyecto</a>
-      <a class="button secondary" href="https://github.com/Reaccionador2Jeje/mineral-linux/issues">Reportar un problema</a>
+      <a class="button" href="https://github.com/Reaccionador2Jeje/mineral-linux/blob/main/docs/INSTALLER.md">Guía de instalación</a>
+      <a class="button secondary" href="https://github.com/Reaccionador2Jeje/mineral-linux/issues/new?template=bug_report.md">Reportar un problema</a>
     </div>
   </section>
   <section class="grid">
+    <article><h2>Software y actualizaciones</h2><p>Abre «Gestor de paquetes de Mineral Linux» desde el menú Aplicaciones para buscar, instalar o actualizar paquetes de Debian. Confirma los cambios que solicite Synaptic y usa únicamente repositorios de confianza. En modo Live, los cambios se pierden al reiniciar.</p></article>
     <article><h2>Antes de instalar</h2><p>Prueba el escritorio, red y sonido en modo Live. Instala solo desde una VM o un disco de prueba mientras el instalador sigue en validación.</p></article>
     <article><h2>La identidad Mineral</h2><p>Núcleo mezcla grafito, cuarzo y oro mineral. Oro, Cobre y Diamante son variantes visuales futuras; aún no están listas para distribución.</p></article>
-    <article><h2>Ayuda y desarrollo</h2><p>Consulta la hoja de ruta, los pasos de compilación y el registro de pruebas en el repositorio de AtDev Dev.</p></article>
+    <article>
+      <h2>Documentación y desarrollo</h2>
+      <p>Consulta los requisitos para compilar la ISO, las pruebas pendientes y el estado del proyecto.</p>
+      <nav aria-label="Documentación de Mineral Linux">
+        <ul>
+          <li><a href="https://github.com/Reaccionador2Jeje/mineral-linux/blob/main/docs/BUILD.md">Compilar la ISO</a></li>
+          <li><a href="https://github.com/Reaccionador2Jeje/mineral-linux/blob/main/docs/TESTING.md">Registro de pruebas</a></li>
+          <li><a href="https://github.com/Reaccionador2Jeje/mineral-linux/blob/main/docs/ROADMAP.md">Hoja de ruta</a></li>
+          <li><a href="https://github.com/Reaccionador2Jeje/mineral-linux">Código fuente</a></li>
+        </ul>
+      </nav>
+    </article>
   </section>
   <footer>Mineral Linux es un proyecto en desarrollo de AtDev Dev. Debian y los paquetes incluidos conservan sus marcas y licencias respectivas.</footer>
 </main>

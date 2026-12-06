@@ -6,6 +6,5 @@ Encoding=UTF-8
 
 [X-GNOME-Metatheme]
 GtkTheme=Mineral Graphite
-MetacityTheme=Adwaita
-IconTheme=Adwaita
+IconTheme=Mineral Graphite
 CursorTheme=Adwaita

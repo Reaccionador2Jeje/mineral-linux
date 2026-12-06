@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Gestor de paquetes de Mineral Linux
+Name[es]=Gestor de paquetes de Mineral Linux
+GenericName=Gestor de software
+GenericName[es]=Gestor de software
+Comment=Instala, actualiza o elimina paquetes de Debian
+Comment[es]=Instala, actualiza o elimina paquetes de Debian
+Exec=synaptic-pkexec
+TryExec=synaptic-pkexec
+Icon=mineral-software
+Terminal=false
+StartupNotify=true
+Categories=System;PackageManager;GTK;
+Keywords=software;packages;install;update;programs;paquetes;instalar;actualizar;

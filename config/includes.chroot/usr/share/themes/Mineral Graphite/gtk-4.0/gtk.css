@@ -1,0 +1,59 @@
+/* Mineral Graphite GTK 4 palette. */
+@define-color accent_color #d9b24d;
+@define-color accent_bg_color #d9b24d;
+@define-color accent_fg_color #151a21;
+@define-color window_bg_color #151a21;
+@define-color window_fg_color #f3f1e8;
+@define-color view_bg_color #20252d;
+@define-color view_fg_color #f3f1e8;
+@define-color headerbar_bg_color #20252d;
+@define-color headerbar_fg_color #f3f1e8;
+@define-color card_bg_color #252a31;
+@define-color card_fg_color #f3f1e8;
+@define-color popover_bg_color #20252d;
+@define-color popover_fg_color #f3f1e8;
+@define-color dialog_bg_color #151a21;
+@define-color dialog_fg_color #f3f1e8;
+@define-color sidebar_bg_color #20252d;
+@define-color sidebar_fg_color #f3f1e8;
+@define-color borders #454b54;
+@define-color destructive_color #e05a5a;
+@define-color success_color #70b77e;
+@define-color warning_color #d9b24d;
+@define-color error_color #e05a5a;
+
+window, .background {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+headerbar {
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+}
+
+button {
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border-color: @borders;
+}
+
+button:hover, button:focus-visible {
+  border-color: @accent_color;
+}
+
+entry, textview {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+  border-color: @borders;
+  caret-color: @accent_color;
+}
+
+selection {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+progressbar progress, scale highlight {
+  background-color: @accent_color;
+}

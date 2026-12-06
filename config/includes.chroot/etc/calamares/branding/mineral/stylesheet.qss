@@ -1,15 +1,30 @@
 /* Mineral Linux: graphite surfaces with mineral-gold focus. */
 QWidget {
+    color: #F3F1E8;
+    background-color: #151A21;
     selection-background-color: #D9B24D;
     selection-color: #151A21;
 }
+QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox {
+    color: #F3F1E8;
+    background-color: #20252D;
+    border: 1px solid #454B54;
+    border-radius: 4px;
+    padding: 4px;
+}
 QPushButton {
+    color: #F3F1E8;
+    background-color: #252A31;
     border: 1px solid #806A37;
     border-radius: 5px;
     padding: 6px 12px;
 }
-QPushButton:default, QPushButton:hover {
+QPushButton:default, QPushButton:hover, QPushButton:focus {
     border-color: #D9B24D;
+}
+QPushButton:disabled {
+    color: #858A91;
+    border-color: #454B54;
 }
 QProgressBar::chunk {
     background-color: #D9B24D;
