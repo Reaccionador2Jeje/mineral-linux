@@ -11,12 +11,14 @@
 - `./scripts/validate.sh`: pasó localmente.
 - En ese momento, la compilación live-build no se había ejecutado en el entorno local; después se generó la ISO con GitHub Actions.
 
-## 2026-12-06 — ISO experimental y arranque de Calamares
+## 2026-12-06 — compilación y arranque de la ISO experimental
 
 - Workflow manual de compilación de ISO #2: terminó correctamente; artefacto publicado en [Mineral Linux Núcleo 0.1 · Experimental 1](https://github.com/Reaccionador2Jeje/mineral-linux/releases/tag/v0.1.0-experimental.1).
-- Captura del usuario desde QEMU/KVM: la sesión Live de Debian inició y Calamares se abrió con la marca Mineral.
-- En esa ejecución, Calamares mostró un aviso de memoria insuficiente e indicó un mínimo de 1 GiB de RAM. Si ocurre, aumentar la memoria asignada a la VM antes de continuar.
-- La captura confirma el inicio del instalador, no todos los resultados posibles de particionado, instalación, arranque posterior ni compatibilidad en hardware.
+- SHA256 del artefacto descargado para diagnóstico: validado contra `mineral-linux.sha256`.
+- Prueba BIOS en QEMU con la ISO original: el arranque pasó GRUB, cargó kernel e initrd y llegó al splash animado de Plymouth. Esto comprueba que la imagen puede arrancar en una BIOS virtual genérica; no certifica hardware físico ni Ventoy.
+- En una prueba física por Ventoy, el usuario recibió `error: invalid magic number` y `you need to load the kernel first`. La misma imagen arranca en QEMU; el problema queda acotado a la ruta de arranque Ventoy/equipo y no justifica regenerar o volver a descargar la ISO sin una prueba adicional.
+- La captura de Calamares en QEMU/KVM mostró un aviso de memoria insuficiente; el instalador indicó un mínimo de 1 GiB de RAM.
+- La compilación y el inicio de Calamares no garantizan compatibilidad con todo hardware ni cubren todas las combinaciones de particionado, instalación y discos cifrados.
 
 ## Pruebas pendientes del gestor de paquetes
 
@@ -28,5 +30,6 @@
 
 | Fecha | Artefacto/commit | Entorno | Resultado | Evidencia |
 |---|---|---|---|---|
-| 2026-12-06 | `v0.1.0-experimental.1` | QEMU/KVM | Inició sesión Live y Calamares; aviso de mínimo 1 GiB RAM en la ejecución capturada | Captura del usuario; [release](https://github.com/Reaccionador2Jeje/mineral-linux/releases/tag/v0.1.0-experimental.1) |
-| Pendiente | Pendiente | Hardware/VM adicional | Pendiente | Pendiente |
+| 2026-12-06 | `v0.1.0-experimental.1` | QEMU BIOS virtual | Pasó GRUB, cargó kernel/initrd y mostró Plymouth | [Diagnóstico de arranque](https://github.com/Reaccionador2Jeje/mineral-linux/actions/runs/47689170104) |
+| 2026-12-06 | `v0.1.0-experimental.1` | Equipo físico con Ventoy | GRUB muestra `invalid magic number`; no se pudo continuar | Captura del usuario |
+| Pendiente | Pendiente | Instalación en VM/hardware | Pendiente | Pendiente |
