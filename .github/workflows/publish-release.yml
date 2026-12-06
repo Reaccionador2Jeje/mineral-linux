@@ -1,0 +1,79 @@
+name: Publish Mineral Linux experimental release
+
+on:
+  push:
+    tags:
+      - 'v0.1.0-experimental.1'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out tagged release source
+        uses: actions/checkout@v4
+      - name: Verify successful ISO build provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          run_json=$(gh api repos/${GITHUB_REPOSITORY}/actions/runs/47678966280)
+          test "$(printf '%s' "$run_json" | jq -r .conclusion)" = "success"
+          test "$(printf '%s' "$run_json" | jq -r .head_sha)" = "7b8b70677c4815f2246b219cd6d20127a276dfd9"
+          test "$(printf '%s' "$run_json" | jq -r .run_number)" = "2"
+          echo "Verified successful ISO workflow run #2 at commit 7b8b70677c4815f2246b219cd6d20127a276dfd9"
+      - name: Download the successful ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mineral-linux-experimental-iso
+          run-id: 47678966280
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: release-assets
+      - name: Verify ISO and SHA256 before release
+        id: verify
+        run: |
+          set -eu
+          cd release-assets
+          count=$(find . -maxdepth 1 -type f -name '*.iso' | wc -l)
+          test "$count" -eq 1
+          iso=$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)
+          test -f mineral-linux.sha256
+          sha256sum --check mineral-linux.sha256
+          size=$(stat -c '%s' "$iso")
+          # GitHub Releases limits an individual uploaded asset to 2 GiB.
+          test "$size" -lt 2147483648
+          echo "iso_path=release-assets/${iso#./}" >> "$GITHUB_OUTPUT"
+          echo "iso_size=$size" >> "$GITHUB_OUTPUT"
+          echo "Verified $(basename "$iso") ($size bytes)"
+      - name: Create prerelease and upload ISO plus checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          # Mineral Linux Núcleo 0.1 — experimental
+
+          First downloadable experimental ISO for Mineral Linux, an AtDev Dev project based on Debian 13 (Trixie) with XFCE.
+
+          ## Image
+
+          This release attaches the amd64 hybrid Live ISO and its SHA256 checksum. The ISO was built successfully by [GitHub Actions workflow run #2](https://github.com/Reaccionador2Jeje/mineral-linux/actions/runs/47678966280) from source commit `7b8b70677c4815f2246b219cd6d20127a276dfd9`.
+
+          ## Important
+
+          This is a **pre-release for testing**, not a stable or production release. Successful ISO generation does not prove that the image boots or installs correctly on every system. Test it in a disposable virtual machine first; do not install it onto a disk containing important data. Hardware compatibility, the complete Calamares installation flow, encrypted-disk prompts, and post-install behavior still need broader testing.
+
+          Mineral Linux is based on Debian. Debian and bundled software retain their own names, trademarks, and licenses. See `THIRD_PARTY_NOTICES.md` in the source repository.
+          NOTES
+          gh release create v0.1.0-experimental.1 \
+            "${{ steps.verify.outputs.iso_path }}" \
+            release-assets/mineral-linux.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Mineral Linux Núcleo 0.1 · Experimental 1" \
+            --notes-file release-notes.md \
+            --prerelease \
+            --verify-tag
