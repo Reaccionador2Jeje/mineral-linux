@@ -87,15 +87,24 @@ jobs:
           monitor = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
           monitor.settimeout(10)
           monitor.connect(path)
-          time.sleep(1)
+          time.sleep(12)
           monitor.recv(4096)
-          monitor.sendall(b"sendkey ret\n")
-          time.sleep(5)
-          monitor.sendall(b"sendkey ret\n")
-          time.sleep(90)
-          monitor.sendall(b"screendump /tmp/mineral-ventoy-boot.ppm\n")
-          time.sleep(3)
-          monitor.sendall(b"quit\n")
+          def command(text):
+              monitor.sendall(text.encode() + b"\n")
+              time.sleep(1)
+              try:
+                  reply = monitor.recv(4096).decode(errors="replace")
+              except TimeoutError:
+                  reply = "<no monitor response>"
+              print("QEMU monitor:", text, repr(reply[-400:]))
+          command("screendump /tmp/ventoy-menu-0.ppm")
+          command("sendkey ret")
+          time.sleep(8)
+          command("screendump /tmp/ventoy-menu-1.ppm")
+          command("sendkey ret")
+          time.sleep(75)
+          command("screendump /tmp/mineral-ventoy-boot.ppm")
+          command("quit")
           monitor.close()
           PY
           test -s /tmp/mineral-ventoy-boot.ppm
@@ -105,6 +114,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mineral-ventoy-boot-diagnostic
-          path: /tmp/mineral-ventoy-boot.ppm
+          path: |
+            /tmp/ventoy-menu-0.ppm
+            /tmp/ventoy-menu-1.ppm
+            /tmp/mineral-ventoy-boot.ppm
           if-no-files-found: warn
           retention-days: 3
