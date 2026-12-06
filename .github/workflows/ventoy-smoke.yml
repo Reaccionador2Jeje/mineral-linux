@@ -28,7 +28,7 @@ jobs:
       - name: Install VM and disk tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-x86 qemu-utils parted exfatprogs
+          sudo apt-get install -y qemu-system-x86 qemu-utils parted exfatprogs ovmf
       - name: Install Ventoy into a disposable virtual USB disk and copy the existing ISO
         run: |
           set -eu
@@ -109,6 +109,61 @@ jobs:
           PY
           test -s /tmp/mineral-ventoy-boot.ppm
           file /tmp/mineral-ventoy-boot.ppm
+      - name: Boot Ventoy and the existing ISO in UEFI QEMU
+        run: |
+          set -eu
+          ovmf_code=$(find /usr/share/OVMF /usr/share/ovmf -maxdepth 2 -type f \
+            \( -name 'OVMF_CODE.fd' -o -name 'OVMF_CODE_4M.fd' \) -print -quit 2>/dev/null)
+          test -n "$ovmf_code"
+          qemu-system-x86_64 \
+            -machine accel=tcg \
+            -m 4096 \
+            -smp 2 \
+            -drive if=pflash,format=raw,readonly=on,file="$ovmf_code" \
+            -drive file=/tmp/ventoy-disk.img,format=raw,if=ide \
+            -boot c \
+            -display none \
+            -monitor unix:/tmp/ventoy-uefi-monitor,server,nowait \
+            -serial file:/tmp/ventoy-uefi-serial.log \
+            -no-reboot \
+            -no-shutdown \
+            -daemonize
+          python3 - <<'PY'
+          import os, socket, time
+          path = "/tmp/ventoy-uefi-monitor"
+          deadline = time.time() + 30
+          while not os.path.exists(path) and time.time() < deadline:
+              time.sleep(0.25)
+          if not os.path.exists(path):
+              raise SystemExit("UEFI QEMU monitor did not start")
+          monitor = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+          monitor.settimeout(10)
+          monitor.connect(path)
+          time.sleep(20)
+          try: monitor.recv(4096)
+          except TimeoutError: pass
+          def command(text):
+              monitor.sendall(text.encode() + b"\n")
+              time.sleep(1)
+              try:
+                  reply = monitor.recv(4096).decode(errors="replace")
+              except TimeoutError:
+                  reply = "<no monitor response>"
+              print("QEMU UEFI monitor:", text, repr(reply[-300:]))
+          command("screendump /tmp/ventoy-uefi-menu.ppm")
+          command("sendkey ret")
+          time.sleep(8)
+          command("screendump /tmp/ventoy-uefi-secondary.ppm")
+          command("sendkey ret")
+          time.sleep(10)
+          command("screendump /tmp/mineral-uefi-grub.ppm")
+          command("sendkey ret")
+          time.sleep(75)
+          command("screendump /tmp/mineral-ventoy-uefi-boot.ppm")
+          command("quit")
+          monitor.close()
+          PY
+          for img in /tmp/ventoy-uefi-menu.ppm /tmp/ventoy-uefi-secondary.ppm /tmp/mineral-uefi-grub.ppm /tmp/mineral-ventoy-uefi-boot.ppm; do test -s "$img"; file "$img"; done
       - name: Upload Ventoy boot diagnostic
         if: always()
         uses: actions/upload-artifact@v4
@@ -118,5 +173,9 @@ jobs:
             /tmp/ventoy-menu-0.ppm
             /tmp/ventoy-menu-1.ppm
             /tmp/mineral-ventoy-boot.ppm
+            /tmp/ventoy-uefi-menu.ppm
+            /tmp/ventoy-uefi-secondary.ppm
+            /tmp/mineral-uefi-grub.ppm
+            /tmp/mineral-ventoy-uefi-boot.ppm
           if-no-files-found: warn
           retention-days: 3
